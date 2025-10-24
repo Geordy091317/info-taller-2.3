@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Sistema de Gestión de Alumnos</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 20px 0 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 5px;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 15px 0 10px;
+            color: var(--dark-color);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px 5px 0 0;
+            margin: -20px -20px 15px -20px;
+        }
+        
+        .card-content {
+            padding: 10px 0;
+        }
+        
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: #fffbdd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .feature {
+            flex: 1 1 200px;
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .diagram {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-diagram {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .table-diagram th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .table-diagram td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .table-diagram tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Gestión de Alumnos</h1>
+            <p>Infografía del proyecto con procedimientos almacenados</p>
+            <p><strong>Asignatura:</strong> Modelado de Bases de Datos</p>
+        </header>
+        
+        <section class="card">
+            <h2>Descripción del Proyecto</h2>
+            <p>Este proyecto implementa un sistema de gestión de alumnos utilizando una base de datos SQL Server con procedimientos almacenados y una interfaz desarrollada en C# con Windows Forms.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Base de Datos</h3>
+                    <p>BDAcademico con tablas TUsuario y TAlumno</p>
+                </div>
+                <div class="feature">
+                    <h3>Procedimientos Almacenados</h3>
+                    <p>CRUD completo para la gestión de alumnos</p>
+                </div>
+                <div class="feature">
+                    <h3>Interfaz Visual</h3>
+                    <p>Windows Forms con conexión a base de datos</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>Estructura de la Base de Datos</h2>
+            
+            <div class="diagram">
+                <h3>Tabla TUsuario</h3>
+                <table class="table-diagram">
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                    <tr>
+                        <td>Usuario</td>
+                        <td>VARCHAR(50)</td>
+                        <td>Clave primaria</td>
+                    </tr>
+                    <tr>
+                        <td>Contrasena</td>
+                        <td>VARCHAR(50)</td>
+                        <td>Contraseña del usuario</td>
+                    </tr>
+                </table>
+                
+                <h3>Tabla TAlumno</h3>
+                <table class="table-diagram">
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                    <tr>
+                        <td>CodAlumno</td>
+                        <td>CHAR(5)</td>
+                        <td>Clave primaria</td>
+                    </tr>
+                    <tr>
+                        <td>APaterno</td>
+                        <td>VARCHAR(50)</td>
+                        <td>Apellido paterno</td>
+                    </tr>
+                    <tr>
+                        <td>AMaterno</td>
+                        <td>VARCHAR(50)</td>
+                        <td>Apellido materno</td>
+                    </tr>
+                    <tr>
+                        <td>Nombres</td>
+                        <td>VARCHAR(50)</td>
+                        <td>Nombres del alumno</td>
+                    </tr>
+                    <tr>
+                        <td>Usuario</td>
+                        <td>VARCHAR(50)</td>
+                        <td>Clave foránea a TUsuario</td>
+                    </tr>
+                    <tr>
+                        <td>CodCarrera</td>
+                        <td>CHAR(3)</td>
+                        <td>Código de carrera</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        
+        <h2>Procedimientos Almacenados</h2>
+        <div class="info-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>spListarAlumno</h3>
+                </div>
+                <div class="card-content">
+                    <p>Lista todos los alumnos registrados en la base de datos.</p>
+                    <div class="code-block">
+                        CREATE PROC spListarAlumno AS<br>
+                        BEGIN<br>
+                        &nbsp;&nbsp;SELECT CodAlumno, APaterno, AMaterno, Nombres, Usuario, CodCarrera<br>
+                        &nbsp;&nbsp;FROM TAlumno;<br>
+                        END;
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>spAgregarAlumno</h3>
+                </div>
+                <div class="card-content">
+                    <p>Agrega un nuevo alumno verificando que no exista previamente y que el usuario exista en TUsuario.</p>
+                    <div class="code-block">
+                        CREATE PROC spAgregarAlumno<br>
+                        @CodAlumno CHAR(5), @APaterno VARCHAR(50),<br>
+                        @AMaterno VARCHAR(50), @Nombres VARCHAR(50),<br>
+                        @Usuario VARCHAR(50), @CodCarrera CHAR(3)<br>
+                        AS BEGIN<br>
+                        &nbsp;&nbsp;-- Validaciones e inserción<br>
+                        &nbsp;&nbsp;INSERT INTO TAlumno VALUES (...);<br>
+                        END;
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>spActualizarAlumno</h3>
+                </div>
+                <div class="card-content">
+                    <p>Actualiza la información de un alumno existente.</p>
+                    <div class="code-block">
+                        CREATE PROC spActualizarAlumno<br>
+                        @CodAlumno CHAR(5), @APaterno VARCHAR(50),<br>
+                        @AMaterno VARCHAR(50), @Nombres VARCHAR(50),<br>
+                        @Usuario VARCHAR(50), @CodCarrera CHAR(3)<br>
+                        AS BEGIN<br>
+                        &nbsp;&nbsp;-- Actualización si existe<br>
+                        &nbsp;&nbsp;UPDATE TAlumno SET ...<br>
+                        END;
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>spEliminarAlumno</h3>
+                </div>
+                <div class="card-content">
+                    <p>Elimina un alumno de la base de datos.</p>
+                    <div class="code-block">
+                        CREATE PROC spEliminarAlumno<br>
+                        @CodAlumno CHAR(5)<br>
+                        AS BEGIN<br>
+                        &nbsp;&nbsp;-- Eliminación si existe<br>
+                        &nbsp;&nbsp;DELETE FROM TAlumno WHERE ...<br>
+                        END;
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>spBuscarAlumno</h3>
+                </div>
+                <div class="card-content">
+                    <p>Busca un alumno por su código.</p>
+                    <div class="code-block">
+                        CREATE PROC spBuscarAlumno<br>
+                        @CodAlumno CHAR(5)<br>
+                        AS BEGIN<br>
+                        &nbsp;&nbsp;-- Búsqueda por código<br>
+                        &nbsp;&nbsp;SELECT ... FROM TAlumno WHERE ...<br>
+                        END;
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="card">
+            <h2>Aplicación en Visual Studio</h2>
+            <p>La aplicación está desarrollada en C# con Windows Forms y utiliza los procedimientos almacenados para realizar todas las operaciones CRUD.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Conexión a BD</h3>
+                    <p>Utiliza SqlConnection con cadena de conexión específica</p>
+                </div>
+                <div class="feature">
+                    <h3>Interfaz Gráfica</h3>
+                    <p>Formulario con campos para cada dato del alumno</p>
+                </div>
+                <div class="feature">
+                    <h3>DataGridView</h3>
+                    <p>Muestra los resultados de las consultas</p>
+                </div>
+            </div>
+            
+            <h3>Funcionalidades Implementadas</h3>
+            <ul>
+                <li>Agregar nuevo alumno</li>
+                <li>Actualizar información de alumno existente</li>
+                <li>Eliminar alumno</li>
+                <li>Listar todos los alumnos</li>
+                <li>Buscar alumno por código</li>
+            </ul>
+        </section>
+        
+        <section class="card">
+            <h2>Equipo de Desarrollo</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>Docente</h3>
+                    <p>MG. ING. ESPETIA HUAMANGA HUGO</p>
+                </div>
+                <div class="feature">
+                    <h3>Alumnos</h3>
+                    <p>CHUQUIMBALQUI SANCHO, CALEB FABRIZZIO (100%)</p>
+                    <p>VELASQUEZ HERRERA, FRANVO GEORDY (100%)</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Repositorio del proyecto: <a href="https://github.com/023100360c-sudo/BASE-DE-DATOS-DE-REFERENCIA/tree/6f8492c810ce1adbd8c7374e2eb39137d2982a70" class="btn">Ver en GitHub</a></p>
+            <p>Asignatura: Modelado de Bases de Datos</p>
+        </footer>
+    </div>
+</body>
+</html>
